@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.qingunzip.app",
+  "versionCode": 31,
+  "versionName": "0.1.30",
+  "publishedAt": "2026-12-30T02:32:39Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.30",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.30/xiaobai-unzip-0.1.30-Android.apk",
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.30/xiaobai-unzip-0.1.30-Android.apk.zip",
+  "sha256": "3aec71dd23ef85ddaa52737e301af2e399464358d394b4ef538ba5581b4b5223",
+  "size": 13325936,
+  "notes": "修复 EPUB 插图停留在加载占位、无法显示的问题，改进图片行的异步更新和滚动复用。\n\nAndroid 8.0 及以上可用。已有用户直接覆盖安装后重新打开原书，无需重新解压。\n\n验证情况\n- Android 8.0 和 Android 15 模拟器各通过 144 项回归测试。\n- 本地参考 EPUB 的 99 个含图章节、102 处插图均完成可见位图验证。\n- 覆盖升级、滚动回看、续读、大图采样和损坏图片后续加载均已验证。\n- 尚未在实体手机上验证。\n\n安装包沿用旧版 Android 调试签名，属于本地安装测试版。\n参考书籍未包含在安装包或公开仓库中。\n本版本尚未接入应用内检查更新，后续版本将使用公开版本信息接入。\n",
+  "minSdk": 26
+}
