@@ -10,5 +10,6 @@
   "packageName": "com.qingunzip.app",
   "versionCode": 35,
   "minSdk": 26,
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.34/xiaobai-unzip-0.1.34-Android.apk.zip"
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.34/xiaobai-unzip-0.1.34-Android.apk.zip",
+  "cloudUrl": "https://pan.quark.cn/s/edeb1cace2ef"
 }
