@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
+  "versionName": "0.1.33",
+  "publishedAt": "2026-12-30T08:06:28Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.33",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.33/xiaobai-unzip-0.1.33-Android.apk",
+  "sha256": "42a134441626cd055d5ccaf734cf62b80f55a4b495cad131ac39c25792d1ae1d",
+  "size": 13410855,
+  "notes": "0.1.33 更新\n\n- 首页和双栏列表换新，文件卡片展示彩色类型图标与封面、缩略图；支持搜索、筛选、排序和展开更多。\n- 保存扫描结果、搜索、排序、展开数量和浏览位置。从预览或任务返回、重新打开应用后可接着查看上次位置，只有主动重新扫描才重新查找。\n- 回收站按实际移入时间保留 30 天，到期自动永久删除，升级前已满 30 天的条目会在首次检查时清理。手动永久删除仍需二次确认。\n- 每个版本首次启动提示一次本版更新亮点，设置中可回看。\n- 设置中的「检查更新」可随时查询新版；后台自动检查成功后 24 小时内不重复请求。发现新版后可优先打开夸克网盘下载，GitHub 作为备用。\n- 首次从 0.1.32 或更早版本升级，请手动安装本版一次，之后的新版才可直接在应用内选择网盘下载。\n\n支持 Android 8.0 及以上，沿用旧版 Android 调试签名。Android 8.0 与 Android 15 模拟器回归分别通过 138 项和 160 项，尚未在实体手机完成同等验证。部分没有编码标记的 ZIP 文件名仍可能显示乱码，解压内容不受影响。\n",
   "packageName": "com.qingunzip.app",
-  "versionCode": 33,
-  "versionName": "0.1.32",
-  "publishedAt": "2026-12-30T03:49:00Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.32",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.32/xiaobai-unzip-0.1.32-Android.apk",
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.32/xiaobai-unzip-0.1.32-Android.apk.zip",
-  "sha256": "5d2a889939dc2be870adbdd267d8cef35ed234413291767abfb0a971eef12f8a",
-  "size": 13523870,
-  "notes": "新增应用内检查更新。\n\n- 首页启动后可后台检查最新版本。\n- 设置新增「检查更新」，可随时手动查询。\n- 发现新版显示版本号和更新说明，并可跳转 GitHub 下载。\n- 支持稍后提醒、跳过该版本；手动检查可重新查看已跳过的版本。\n- 自动检查成功后 24 小时内不重复请求，网络失败时可手动重试。\n- 未处理提示在屏幕旋转后恢复，返回普通首页时可自动检查。\n\nAndroid 8.0 和 Android 15 模拟器各通过 41 项相关回归，并已实际联网验证设置中的检查更新入口。尚未在实体手机验证。\n\n0.1.31 及更早版本请先手动覆盖安装一次本版，之后才能收到应用内更新提醒。\n支持 Android 8.0 及以上，沿用旧版 Android 调试签名，属于本地安装测试版。\n",
-  "minSdk": 26
+  "versionCode": 34,
+  "minSdk": 26,
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.33/xiaobai-unzip-0.1.33-Android.apk.zip",
+  "cloudUrl": "https://pan.quark.cn/s/6d8d1bb8ddf3"
 }
