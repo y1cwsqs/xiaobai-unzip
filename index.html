@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="小白一键解压 Android 官方版本下载与更新说明">
-  <title>小白一键解压 · Android 下载</title>
+  <meta name="description" content="小白一键解压 Android 与 Windows 版本下载、安装包校验和更新说明">
+  <meta name="referrer" content="no-referrer">
+  <title>小白一键解压 · 手机与电脑下载</title>
   <style>
     :root { font-family: Inter, "Microsoft YaHei", system-ui, sans-serif; color: #172837; background: #f2f5f8; color-scheme: light; }
     * { box-sizing: border-box; }
     body { margin: 0; padding: 64px 20px; }
-    main { max-width: 760px; margin: auto; }
+    main { max-width: 980px; margin: auto; }
     header { margin-bottom: 32px; }
     h1 { font-size: clamp(32px, 6vw, 48px); letter-spacing: -.04em; margin: 0 0 14px; }
     p { line-height: 1.8; color: #526472; }
-    section { padding: 30px; border: 1px solid #dde5ec; border-radius: 22px; background: white; }
+    .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 22px; align-items: start; }
+    section { min-width: 0; padding: 30px; border: 1px solid #dde5ec; border-radius: 22px; background: white; }
     h2 { font-size: 22px; margin: 0 0 12px; }
     nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
     a { color: #145cc5; text-underline-offset: 4px; }
     .download { background: #145cc5; color: white; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; }
     .secondary { background: #edf3fc; color: #145cc5; }
-    #notes { white-space: pre-wrap; line-height: 1.85; }
+    .notes { white-space: pre-wrap; line-height: 1.85; overflow-wrap: anywhere; }
+    .passcode { color: #145cc5; font-weight: 600; }
     details { margin-top: 24px; color: #526472; }
     summary { cursor: pointer; }
     code { display: block; overflow-wrap: anywhere; margin-top: 12px; font-size: 13px; }
@@ -34,55 +37,102 @@
       <h1>小白一键解压</h1>
       <p>解压文件，在应用内阅读电子书、查看文档和播放媒体。</p>
     </header>
-    <section aria-live="polite">
-      <h2 id="version">正在读取最新版本…</h2>
-      <p id="status">Android 8.0 及以上</p>
-      <nav id="downloads" hidden aria-label="下载安装包">
-        <a class="download" id="apk">下载 Android APK</a>
-        <a class="download secondary" id="zip">下载备用 ZIP</a>
-      </nav>
-      <div id="notes"></div>
-      <p id="installation" hidden>已有用户请直接覆盖安装。安装包沿用旧版调试签名，属于本地安装测试版。</p>
-      <details id="checksum" hidden><summary>核对安装包 SHA-256</summary><code id="hash"></code></details>
-      <p><a id="release" hidden>查看 GitHub 发布记录</a></p>
-    </section>
-    <footer><p>下载和更新信息由 GitHub 托管。</p></footer>
+    <div class="platforms">
+      <section aria-live="polite">
+        <h2 id="android-version">Android 手机端</h2>
+        <p id="android-status">正在读取最新版本…</p>
+        <div id="android-body" hidden>
+          <nav aria-label="下载 Android 安装包">
+            <a class="download" id="android-cloud" hidden>夸克网盘下载</a>
+            <a class="download" id="android-download">GitHub APK</a>
+            <a class="download secondary" id="android-zip">备用 ZIP</a>
+          </nav>
+          <p class="passcode" id="android-code" hidden></p>
+          <div class="notes" id="android-notes"></div>
+          <details><summary>核对 APK 的 SHA-256</summary><code id="android-hash"></code></details>
+          <p><a id="android-release">查看 GitHub 发布记录</a></p>
+        </div>
+      </section>
+      <section aria-live="polite">
+        <h2 id="windows-version">Windows 电脑端</h2>
+        <p id="windows-status">正在读取最新版本…</p>
+        <div id="windows-body" hidden>
+          <nav aria-label="下载 Windows 便携版">
+            <a class="download" id="windows-cloud" hidden>夸克网盘下载</a>
+            <a class="download" id="windows-download">GitHub EXE</a>
+          </nav>
+          <p class="passcode" id="windows-code" hidden></p>
+          <div class="notes" id="windows-notes"></div>
+          <details><summary>核对 EXE 的 SHA-256</summary><code id="windows-hash"></code></details>
+          <p><a id="windows-release">查看 GitHub 发布记录</a></p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>从 0.1.32 或 Windows 0.2.8 及更早版本升级，请先手动安装本页版本一次。之后的新版可在应用内查看更新亮点，并优先打开夸克网盘下载，GitHub 始终作为备用。</p>
+      <p>夸克网盘不可用时，可从 GitHub 下载同一版本。下载后请核对文件的 SHA-256。</p>
+    </footer>
   </main>
   <script>
-    function releaseLink(value) {
-      const url = new URL(value);
-      if (url.protocol !== 'https:' || url.hostname !== 'github.com') {
-        throw new Error('Invalid release link');
-      }
-      return url.href;
+    const root = 'https://github.com/y1cwsqs/xiaobai-unzip/releases/';
+    function matches(value, pattern) {
+      return typeof value === 'string' && pattern.test(value) && !/\s/.test(value);
     }
-    async function loadVersion() {
+    function validManifest(data, platform) {
+      const android = platform === 'android';
+      if (!data || data.schemaVersion !== 1 || !matches(data.versionName, /^(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}$/)
+          || !matches(data.sha256, /^[a-f0-9]{64}$/) || !Number.isSafeInteger(data.size) || data.size <= 0
+          || typeof data.notes !== 'string' || data.notes.length > 8000) return false;
+      const tag = (android ? 'v' : 'windows-v') + data.versionName;
+      const filename = 'xiaobai-unzip-' + data.versionName + (android ? '-Android.apk' : '-win-x64.exe');
+      if (data.releaseUrl !== root + 'tag/' + tag || data.downloadUrl !== root + 'download/' + tag + '/' + filename) return false;
+      if (!android) return data.platform === 'windows';
+      return data.packageName === 'com.qingunzip.app' && data.minSdk === 26 && data.size <= 256 * 1048576
+        && Number.isSafeInteger(data.versionCode) && data.versionCode > 0 && data.versionCode <= 2147483647
+        && data.zipUrl === data.downloadUrl + '.zip';
+    }
+    async function loadVersion(platform) {
+      const element = id => document.getElementById(platform + '-' + id);
+      const android = platform === 'android';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch('./latest.json', { cache: 'no-store' });
+        const response = await fetch(android ? './latest.json' : './windows-latest.json',
+          { cache: 'no-store', redirect: 'error', signal: controller.signal });
+        if (!android && response.status === 404) {
+          element('status').textContent = '暂未发布 Windows 版本。';
+          return;
+        }
         if (!response.ok) throw new Error('Version unavailable');
-        const data = await response.json();
-        const apk = releaseLink(data.downloadUrl);
-        const zip = releaseLink(data.zipUrl);
-        const release = releaseLink(data.releaseUrl);
-        if (!Number.isSafeInteger(data.versionCode) || !/^[a-f0-9]{64}$/.test(data.sha256)) {
-          throw new Error('Invalid manifest');
+        const bytes = await response.arrayBuffer();
+        if (bytes.byteLength > 65536) throw new Error('Manifest too large');
+        const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+        if (!validManifest(data, platform)) throw new Error('Invalid manifest');
+        element('version').textContent = (android ? 'Android ' : 'Windows ') + data.versionName;
+        element('status').textContent = (android ? 'Android 8.0 及以上' : 'Windows x64 便携版') + ' · ' + (data.size / 1048576).toFixed(1) + ' MiB';
+        element('notes').textContent = data.notes;
+        element('download').href = data.downloadUrl;
+        if (android) element('zip').href = data.zipUrl;
+        element('release').href = data.releaseUrl;
+        element('hash').textContent = data.sha256;
+        if (matches(data.cloudUrl, /^https:\/\/pan\.quark\.cn\/s\/[A-Za-z0-9_-]{6,64}$/)
+            && (data.cloudCode === undefined || matches(data.cloudCode, /^(?:[A-Za-z0-9]{4})?$/))) {
+          element('cloud').href = data.cloudUrl;
+          element('cloud').hidden = false;
+          element('download').className = 'download secondary';
+          if (data.cloudCode) {
+            element('code').textContent = '夸克提取码：' + data.cloudCode;
+            element('code').hidden = false;
+          }
         }
-        document.getElementById('version').textContent = 'Android ' + data.versionName;
-        document.getElementById('status').textContent = 'Android 8.0 及以上 · ' + (data.size / 1048576).toFixed(1) + ' MB';
-        document.getElementById('notes').textContent = data.notes;
-        document.getElementById('apk').href = apk;
-        document.getElementById('zip').href = zip;
-        document.getElementById('release').href = release;
-        document.getElementById('hash').textContent = data.sha256;
-        for (const id of ['downloads', 'installation', 'checksum', 'release']) {
-          document.getElementById(id).hidden = false;
-        }
+        element('body').hidden = false;
       } catch (error) {
-        document.getElementById('version').textContent = '暂时无法获取版本信息';
-        document.getElementById('status').textContent = '请检查网络后刷新页面。';
+        element('status').textContent = '暂时无法确认版本信息，请稍后刷新。';
+      } finally {
+        clearTimeout(timer);
       }
     }
-    loadVersion();
+    Promise.all([loadVersion('android'), loadVersion('windows')]);
   </script>
 </body>
 </html>
