@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "packageName": "com.qingunzip.app",
-  "versionCode": 32,
-  "versionName": "0.1.31",
-  "publishedAt": "2026-12-30T03:02:52Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.31",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.31/xiaobai-unzip-0.1.31-Android.apk",
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.31/xiaobai-unzip-0.1.31-Android.apk.zip",
-  "sha256": "3bdc166045c4d1ee8fc53dea3fc7c468355607a53bf7858618ec4581bed3d462",
-  "size": 13325932,
-  "notes": "在「设置 → 主题与外观 → 应用壁纸」加入壁纸显示度调节。\n\n- 支持 0%–100% 调节，0% 隐藏壁纸，100% 完整显示。\n- 拖动时实时预览，点「应用」后保存。\n- 旋转屏幕保留尚未应用的草稿，重新打开设置可继续调整已保存的百分比。\n- 升级时已有壁纸保留旧版等效显示度，选择 100% 可完整显示图片。\n\n100% 表示取消照片的额外透明遮罩，沿用既有居中裁切。\n已在 Android 8.0 和 Android 15 模拟器覆盖升级，分别通过 12 项相关回归，验证拖动、旋转、保存、重开和恢复默认。尚未在实体手机验证。\n\n支持 Android 8.0 及以上，已有用户可直接覆盖安装。\n安装包沿用旧版 Android 调试签名，属于本地安装测试版。\n",
+  "versionCode": 33,
+  "versionName": "0.1.32",
+  "publishedAt": "2026-12-30T03:49:00Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.32",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.32/xiaobai-unzip-0.1.32-Android.apk",
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.32/xiaobai-unzip-0.1.32-Android.apk.zip",
+  "sha256": "5d2a889939dc2be870adbdd267d8cef35ed234413291767abfb0a971eef12f8a",
+  "size": 13523870,
+  "notes": "新增应用内检查更新。\n\n- 首页启动后可后台检查最新版本。\n- 设置新增「检查更新」，可随时手动查询。\n- 发现新版显示版本号和更新说明，并可跳转 GitHub 下载。\n- 支持稍后提醒、跳过该版本；手动检查可重新查看已跳过的版本。\n- 自动检查成功后 24 小时内不重复请求，网络失败时可手动重试。\n- 未处理提示在屏幕旋转后恢复，返回普通首页时可自动检查。\n\nAndroid 8.0 和 Android 15 模拟器各通过 41 项相关回归，并已实际联网验证设置中的检查更新入口。尚未在实体手机验证。\n\n0.1.31 及更早版本请先手动覆盖安装一次本版，之后才能收到应用内更新提醒。\n支持 Android 8.0 及以上，沿用旧版 Android 调试签名，属于本地安装测试版。\n",
   "minSdk": 26
 }
