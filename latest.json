@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "packageName": "com.qingunzip.app",
-  "versionCode": 31,
-  "versionName": "0.1.30",
-  "publishedAt": "2026-12-30T02:32:39Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.30",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.30/xiaobai-unzip-0.1.30-Android.apk",
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.30/xiaobai-unzip-0.1.30-Android.apk.zip",
-  "sha256": "3aec71dd23ef85ddaa52737e301af2e399464358d394b4ef538ba5581b4b5223",
-  "size": 13325936,
-  "notes": "修复 EPUB 插图停留在加载占位、无法显示的问题，改进图片行的异步更新和滚动复用。\n\nAndroid 8.0 及以上可用。已有用户直接覆盖安装后重新打开原书，无需重新解压。\n\n验证情况\n- Android 8.0 和 Android 15 模拟器各通过 144 项回归测试。\n- 本地参考 EPUB 的 99 个含图章节、102 处插图均完成可见位图验证。\n- 覆盖升级、滚动回看、续读、大图采样和损坏图片后续加载均已验证。\n- 尚未在实体手机上验证。\n\n安装包沿用旧版 Android 调试签名，属于本地安装测试版。\n参考书籍未包含在安装包或公开仓库中。\n本版本尚未接入应用内检查更新，后续版本将使用公开版本信息接入。\n",
+  "versionCode": 32,
+  "versionName": "0.1.31",
+  "publishedAt": "2026-12-30T03:02:52Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.31",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.31/xiaobai-unzip-0.1.31-Android.apk",
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.31/xiaobai-unzip-0.1.31-Android.apk.zip",
+  "sha256": "3bdc166045c4d1ee8fc53dea3fc7c468355607a53bf7858618ec4581bed3d462",
+  "size": 13325932,
+  "notes": "在「设置 → 主题与外观 → 应用壁纸」加入壁纸显示度调节。\n\n- 支持 0%–100% 调节，0% 隐藏壁纸，100% 完整显示。\n- 拖动时实时预览，点「应用」后保存。\n- 旋转屏幕保留尚未应用的草稿，重新打开设置可继续调整已保存的百分比。\n- 升级时已有壁纸保留旧版等效显示度，选择 100% 可完整显示图片。\n\n100% 表示取消照片的额外透明遮罩，沿用既有居中裁切。\n已在 Android 8.0 和 Android 15 模拟器覆盖升级，分别通过 12 项相关回归，验证拖动、旋转、保存、重开和恢复默认。尚未在实体手机验证。\n\n支持 Android 8.0 及以上，已有用户可直接覆盖安装。\n安装包沿用旧版 Android 调试签名，属于本地安装测试版。\n",
   "minSdk": 26
 }
