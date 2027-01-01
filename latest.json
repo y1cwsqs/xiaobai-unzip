@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "versionName": "0.1.35",
-  "publishedAt": "2027-01-01T03:44:26Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.35",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.35/xiaobai-unzip-0.1.35-Android.apk",
-  "sha256": "a4ef842055bff570a516b95a58c96c819d227231dce7c6de42a8a3633cf442d1",
-  "size": 13494950,
-  "notes": "解个包 Android 0.1.35（原小白一键解压）\n\n- 压缩包、图片、音频、文档和视频改用分类浏览。按格式筛选、搜索、排序，或在网格与列表间切换。图片可看时光轴和相册，视频按大小分组并显示系统提供的时长。\n- 最近显示 100 个文件。多选可解压、压缩或删除，支持将完整的 Windows 视频分卷一起选中解压。传输时请保留原文件，转码或剪辑后可能无法恢复。\n- 首页新增「解析」。可粘贴公开分享文案或视频直链，选择可用来源后保存。平台要求登录、验证、限制下载或只提供分段流时可能无法解析。请仅保存有权下载的内容。\n- 本地可截取首帧、提取 AAC 音轨、整理字幕，支持新建 TXT、照片或文本转 PDF 及系统打印 PDF。\n- 优化安装包打开、压缩预览、竖屏视频全屏和应用壁纸布局。\n\n适用于 Android 8.0 及以上。沿用原应用 ID 和调试签名，请直接覆盖安装，不要先卸载。ZIP 为仅含同版 APK 的备用下载。\n",
+  "versionName": "0.1.36",
+  "publishedAt": "2027-01-01T14:39:26Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.36",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.36/xiaobai-unzip-0.1.36-Android.apk",
+  "sha256": "c125f9bda09fa9235a99f7c69d512b823ae54acbddda1e329e36607bb6198ea2",
+  "size": 13783305,
+  "notes": "解个包 Android 0.1.36\n\n- 安装包优先展示 APK、XAPK、APKS、APKM，增加格式筛选与访问权限入口。已授权时补查下载、微信、QQ 和常用网盘目录。\n- 最近 100 项按实际后缀筛选，移除“超大图标”和多余菜单。改善首页壁纸、标题与卡片对比度。\n- 本地视频支持上一个、暂停和下一个；长按 2 倍速，松手恢复，按住上滑锁定，点提示恢复原速。\n- 公开链接解析增加备用来源、预览与复制下载链接。请仅下载已获授权的内容；需要登录、验证、加密或仅提供分段播放的页面可能不可用。\n- 默认输出目录改为“解个包”，保留“轻解压”旧结果。支持更多网盘更新入口。\n\n适用于 Android 8.0 及以上。沿用原包名和调试签名，直接覆盖安装即可，请勿先卸载。备用 ZIP 只含同一份 APK。\n",
   "packageName": "com.qingunzip.app",
-  "versionCode": 36,
+  "versionCode": 37,
   "minSdk": 26,
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.35/xiaobai-unzip-0.1.35-Android.apk.zip"
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.36/xiaobai-unzip-0.1.36-Android.apk.zip"
 }
