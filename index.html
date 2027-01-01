@@ -50,11 +50,9 @@
         <p id="android-status">正在读取最新版本…</p>
         <div id="android-body" hidden>
           <nav aria-label="下载 Android 安装包">
-            <a class="download" id="android-cloud" hidden>夸克网盘下载</a>
-            <a class="download" id="android-uc" hidden>UC 网盘下载</a>
             <a class="download" id="android-baidu" hidden>百度网盘下载</a>
             <a class="download" id="android-download">GitHub APK</a>
-            <a class="download secondary" id="android-zip">备用 ZIP</a>
+            <a class="download secondary" id="android-zip">GitHub 备用 ZIP</a>
           </nav>
           <p class="passcode" id="android-code" hidden></p>
           <div class="notes" id="android-notes"></div>
@@ -67,12 +65,10 @@
         <p id="windows-status">正在读取最新版本…</p>
         <div id="windows-body" hidden>
           <nav class="windows-choices" aria-label="选择 Windows 版本">
-            <a class="download" id="windows-installer" hidden>安装版 EXE<small>适合日常使用 · 可选安装位置，创建快捷方式</small></a>
-            <a class="download secondary" id="windows-zip" hidden>解压即用 ZIP<small>完整解压到独立文件夹，再运行「解个包.exe」</small></a>
-            <a class="download" id="windows-cloud" hidden>夸克网盘下载</a>
-            <a class="download" id="windows-uc" hidden>UC 网盘下载</a>
-            <a class="download" id="windows-baidu" hidden>百度网盘下载</a>
-            <a class="download" id="windows-download">单文件便携版 EXE<small>免安装，下载后直接双击运行</small></a>
+            <a class="download" id="windows-baidu" hidden>百度网盘下载<small>提供安装版、解压即用版和单文件便携版</small></a>
+            <a class="download" id="windows-installer" hidden>GitHub · 安装版 EXE<small>适合日常使用 · 可选安装位置，创建快捷方式</small></a>
+            <a class="download secondary" id="windows-zip" hidden>GitHub · 解压即用 ZIP<small>完整解压到独立文件夹，再运行「解个包.exe」</small></a>
+            <a class="download" id="windows-download">GitHub · 单文件便携版 EXE<small>免安装，下载后直接双击运行</small></a>
           </nav>
           <p class="passcode" id="windows-code" hidden></p>
           <div class="notes" id="windows-notes"></div>
@@ -148,23 +144,17 @@
         }
         element('release').href = data.releaseUrl;
         element('hash').textContent = data.sha256;
-        const codes = [];
-        for (const [key, name, pattern] of [
-          ['cloud', '夸克', /^https:\/\/pan\.quark\.cn\/s\/[A-Za-z0-9_-]{6,64}$/],
-          ['uc', 'UC', /^https:\/\/drive\.uc\.cn\/s\/[A-Za-z0-9_-]{6,64}$/],
-          ['baidu', '百度', /^https:\/\/pan\.baidu\.com\/s\/[A-Za-z0-9_-]{6,64}$/],
-        ]) {
-          const url = data[key + 'Url'];
-          const code = data[key + 'Code'];
-          if (!matches(url, pattern) || (code !== undefined && !matches(code, /^(?:[A-Za-z0-9]{4})?$/))) continue;
-          element(key).href = url;
-          element(key).hidden = false;
+        const { baiduUrl, baiduCode = '' } = data;
+        if (matches(baiduUrl, /^https:\/\/pan\.baidu\.com\/s\/[A-Za-z0-9_-]{6,64}$/)
+            && matches(baiduCode, /^(?:[A-Za-z0-9]{4})?$/)) {
+          element('baidu').href = baiduUrl + (baiduCode ? '?pwd=' + baiduCode : '');
+          element('baidu').hidden = false;
           element('download').className = 'download secondary';
-          if (code) codes.push(name + '提取码：' + code);
-        }
-        if (codes.length) {
-          element('code').textContent = codes.join(' · ');
-          element('code').hidden = false;
+          if (!android) element('installer').className = 'download secondary';
+          if (baiduCode) {
+            element('code').textContent = '百度提取码：' + baiduCode;
+            element('code').hidden = false;
+          }
         }
         element('body').hidden = false;
       } catch (error) {
