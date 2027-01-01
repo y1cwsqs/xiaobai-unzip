@@ -21,6 +21,13 @@
     a { color: #145cc5; text-underline-offset: 4px; }
     .download { background: #145cc5; color: white; padding: 13px 20px; border-radius: 12px; text-decoration: none; font-weight: 600; }
     .secondary { background: #edf3fc; color: #145cc5; }
+    .windows-choices { display: grid; gap: 10px; }
+    .windows-choices .download { display: grid; gap: 4px; padding: 13px 16px; }
+    .windows-choices small { font-weight: 400; line-height: 1.55; }
+    .windows-choices .download:hover { box-shadow: inset 0 0 0 2px currentColor; }
+    .windows-choices a:focus-visible { outline: 3px solid #183d77; outline-offset: 3px; }
+    .windows-choices a[hidden] { display: none; }
+    details + details { margin-top: 10px; }
     .notes { white-space: pre-wrap; line-height: 1.85; overflow-wrap: anywhere; }
     .passcode { color: #145cc5; font-weight: 600; }
     details { margin-top: 24px; color: #526472; }
@@ -35,7 +42,7 @@
   <main>
     <header>
       <h1>解个包</h1>
-      <p>原「小白一键解压」。批量解压、加密压缩和分卷打包，手机与电脑都能用。</p>
+      <p>原「小白一键解压」。拖入文件或文件夹，一次解开多层压缩包。支持加密压缩、分卷打包，文件在本地处理。</p>
     </header>
     <div class="platforms">
       <section aria-live="polite">
@@ -57,19 +64,23 @@
         <h2 id="windows-version">Windows 电脑端</h2>
         <p id="windows-status">正在读取最新版本…</p>
         <div id="windows-body" hidden>
-          <nav aria-label="下载 Windows 便携版">
-            <a class="download" id="windows-cloud" hidden>夸克网盘下载</a>
-            <a class="download" id="windows-download">GitHub EXE</a>
+          <nav class="windows-choices" aria-label="选择 Windows 版本">
+            <a class="download" id="windows-installer" hidden>安装版 EXE<small>适合日常使用 · 可选安装位置，创建快捷方式</small></a>
+            <a class="download secondary" id="windows-zip" hidden>解压即用 ZIP<small>完整解压到独立文件夹，再运行「解个包.exe」</small></a>
+            <a class="download" id="windows-cloud" hidden>夸克网盘 · 单文件便携版</a>
+            <a class="download" id="windows-download">单文件便携版 EXE<small>免安装，下载后直接双击运行</small></a>
           </nav>
           <p class="passcode" id="windows-code" hidden></p>
           <div class="notes" id="windows-notes"></div>
-          <details><summary>核对 EXE 的 SHA-256</summary><code id="windows-hash"></code></details>
+          <details id="windows-installer-details" hidden><summary>安装版 SHA-256</summary><code id="windows-installer-hash"></code></details>
+          <details id="windows-zip-details" hidden><summary>解压即用版 SHA-256</summary><code id="windows-zip-hash"></code></details>
+          <details><summary>单文件便携版 SHA-256</summary><code id="windows-hash"></code></details>
           <p><a id="windows-release">查看 GitHub 发布记录</a></p>
         </div>
       </section>
     </div>
     <footer>
-      <p>安卓用户请直接覆盖更新，不要先卸载。Windows 版为 x64 便携程序，下载后双击运行。</p>
+      <p>安卓请直接覆盖更新，不要先卸载。Windows 请先关闭旧版，选择一种下载方式即可。</p>
       <p>公开附件沿用 xiaobai-unzip 文件名前缀。下载后请核对文件的 SHA-256；如提供夸克网盘，也可从 GitHub 下载同一版本。</p>
     </footer>
   </main>
@@ -113,6 +124,24 @@
         element('notes').textContent = data.notes;
         element('download').href = data.downloadUrl;
         if (android) element('zip').href = data.zipUrl;
+        else {
+          // Optional builds must belong to the same validated release. Older feeds only have the portable EXE.
+          const base = data.downloadUrl.slice(0, -4);
+          let choices = 1;
+          for (const [kind, suffix] of [['installer', '-setup.exe'], ['zip', '.zip']]) {
+            const digest = data[kind + 'Sha256'];
+            const size = data[kind + 'Size'];
+            if (data[kind + 'Url'] !== base + suffix || !matches(digest, /^[a-f0-9]{64}$/)
+                || !Number.isSafeInteger(size) || size <= 0) continue;
+            element(kind).href = base + suffix;
+            element(kind).hidden = false;
+            element(kind + '-details').hidden = false;
+            element(kind + '-hash').textContent = digest;
+            choices++;
+          }
+          if (!element('installer').hidden) element('download').className = 'download secondary';
+          if (choices > 1) element('status').textContent = 'Windows 10 / 11 x64 · 功能相同，任选一种';
+        }
         element('release').href = data.releaseUrl;
         element('hash').textContent = data.sha256;
         if (matches(data.cloudUrl, /^https:\/\/pan\.quark\.cn\/s\/[A-Za-z0-9_-]{6,64}$/)
