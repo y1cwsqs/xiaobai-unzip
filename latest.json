@@ -1,16 +1,14 @@
 {
   "schemaVersion": 1,
-  "versionName": "0.1.36",
-  "publishedAt": "2027-01-01T14:39:26Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.36",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.36/xiaobai-unzip-0.1.36-Android.apk",
-  "sha256": "c125f9bda09fa9235a99f7c69d512b823ae54acbddda1e329e36607bb6198ea2",
-  "size": 13783305,
-  "notes": "解个包 Android 0.1.36\n\n- 安装包优先展示 APK、XAPK、APKS、APKM，增加格式筛选与访问权限入口。已授权时补查下载、微信、QQ 和常用网盘目录。\n- 最近 100 项按实际后缀筛选，移除“超大图标”和多余菜单。改善首页壁纸、标题与卡片对比度。\n- 本地视频支持上一个、暂停和下一个；长按 2 倍速，松手恢复，按住上滑锁定，点提示恢复原速。\n- 公开链接解析增加备用来源、预览与复制下载链接。请仅下载已获授权的内容；需要登录、验证、加密或仅提供分段播放的页面可能不可用。\n- 默认输出目录改为“解个包”，保留“轻解压”旧结果。支持更多网盘更新入口。\n\n适用于 Android 8.0 及以上。沿用原包名和调试签名，直接覆盖安装即可，请勿先卸载。备用 ZIP 只含同一份 APK。\n",
+  "versionName": "0.1.37",
+  "publishedAt": "2027-01-01T16:24:26Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/v0.1.37",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.37/xiaobai-unzip-0.1.37-Android.apk",
+  "sha256": "ccd0b3e1ddf84ffdb09383271a045fb3d62cae07f4a671fdb1fa082aad6db453",
+  "size": 13530603,
+  "notes": "解个包 Android 0.1.37\n\n- 新增「抖音无水印视频解析」入口。粘贴一条抖音分享文案或视频链接后，点击解析，可预览、复制下载链接或保存。支持打开魔搭网页版。\n- 仅在点击解析后向魔搭社区的第三方工具提交抖音视频链接，不发送整段分享文案。请仅处理有权下载的公开视频，实际结果受第三方服务和平台限制。\n- 更新下载优先使用百度网盘，自动带入提取码，保留 GitHub 备用下载。旧版本如看不到百度入口，可从官方下载页（https://y1cwsqs.github.io/xiaobai-unzip/）获取新版。\n- 首页增加独立的抖音入口，保留通用解析、本地截取封面、提取音频和字幕转文稿。\n\n适用于 Android 8.0 及以上，沿用原包名与调试签名。可直接覆盖旧版，请勿先卸载。备用 ZIP 只含同版 APK。\n",
   "packageName": "com.qingunzip.app",
-  "versionCode": 37,
+  "versionCode": 38,
   "minSdk": 26,
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.36/xiaobai-unzip-0.1.36-Android.apk.zip",
-  "baiduUrl": "https://pan.baidu.com/s/12UE-BgiQIMZfaR5GAO8AIw",
-  "baiduCode": "f5h9"
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.37/xiaobai-unzip-0.1.37-Android.apk.zip"
 }
