@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "versionName": "0.2.9",
-  "publishedAt": "2026-12-30T08:08:46Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/windows-v0.2.9",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.9/xiaobai-unzip-0.2.9-win-x64.exe",
-  "sha256": "fbf26768b1b4e6bd75c124a08e99c6ee85a5045e02094571fc9659dd62bd05b5",
-  "size": 111365639,
-  "notes": "0.2.9 更新\n\n- 修复部分中文 ZIP 因编码自动探测被误判为“不安全的文件路径”而无法解压的问题。危险路径、路径穿越和链接仍会被拦截；没有编码标记的压缩包仍可能存在编码识别歧义。\n- 每个版本首次启动提示一次更新亮点，之后点击版本号可回看。\n- 打包版启动时检查新版，每 24 小时最多自动请求一次，可在设置中关闭；手动检查不受此限制。发现新版后可优先打开夸克网盘下载，GitHub 作为备用，提取码可选。不会自动下载或安装更新。\n- 首次从 Windows 0.2.8 或更早版本升级，请手动安装本版一次，之后才能收到应用内更新提示。\n\n本版为 x64 便携版，尚未配置代码签名证书，下载后请核对 SHA-256。桌面自动化测试 154 项通过，其中编码与路径安全专项 22 项；打包版另进行实际启动与校验。\n",
-  "platform": "windows",
-  "cloudUrl": "https://pan.quark.cn/s/1756a4b9b213"
+  "versionName": "0.2.10",
+  "publishedAt": "2027-01-01T03:48:04Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/windows-v0.2.10",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.10/xiaobai-unzip-0.2.10-win-x64.exe",
+  "sha256": "15b8b806c6df7da3e15aeff045342823d17a455529ea49378f190a412bd60a1f",
+  "size": 111596491,
+  "notes": "解个包 Windows 0.2.10（原小白一键解压）\n\n- ZIP 和 7z 支持设置压缩密码、分卷大小和常用压缩参数，7z 可加密文件名。\n- 多选时可合并打包，也可逐项单独压缩。支持媒体预览、视频封面和视频分卷，发送时请保留所有原始文件，避免转码或剪辑。\n- 拖入文件夹时，可自动归集分散在不同子目录的同组完整分卷。归集使用临时目录，不移动或改名原文件。\n- 多层压缩包可选择只解第一层或自动展开，默认最多六层。缺卷、冲突时保留原文件并提示。\n\nWindows 10 / 11 x64 便携版。关闭旧版后双击运行，沿用原设置与密码库。尚未配置代码签名，下载后请核对 SHA-256。\n",
+  "platform": "windows"
 }
