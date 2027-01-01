@@ -1,11 +1,17 @@
 {
   "schemaVersion": 1,
-  "versionName": "0.2.10",
-  "publishedAt": "2027-01-01T03:48:04Z",
-  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/windows-v0.2.10",
-  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.10/xiaobai-unzip-0.2.10-win-x64.exe",
-  "sha256": "15b8b806c6df7da3e15aeff045342823d17a455529ea49378f190a412bd60a1f",
-  "size": 111596491,
-  "notes": "解个包 Windows 0.2.10（原小白一键解压）\n\n- ZIP 和 7z 支持设置压缩密码、分卷大小和常用压缩参数，7z 可加密文件名。\n- 多选时可合并打包，也可逐项单独压缩。支持媒体预览、视频封面和视频分卷，发送时请保留所有原始文件，避免转码或剪辑。\n- 拖入文件夹时，可自动归集分散在不同子目录的同组完整分卷。归集使用临时目录，不移动或改名原文件。\n- 多层压缩包可选择只解第一层或自动展开，默认最多六层。缺卷、冲突时保留原文件并提示。\n\nWindows 10 / 11 x64 便携版。关闭旧版后双击运行，沿用原设置与密码库。尚未配置代码签名，下载后请核对 SHA-256。\n",
-  "platform": "windows"
+  "versionName": "0.2.11",
+  "publishedAt": "2027-01-01T08:04:55Z",
+  "releaseUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/tag/windows-v0.2.11",
+  "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.11/xiaobai-unzip-0.2.11-win-x64.exe",
+  "sha256": "ef6737019d4eb1098d2a08a420426d0b038f2dec85ccf495a64ffaa283668f57",
+  "size": 112218641,
+  "notes": "解个包 Windows 0.2.11\n\n拖入文件或文件夹即可批量解压，支持多层展开、加密压缩和分卷打包。\n\n- 新增左上角「QQ 交流群」，可扫码、复制群号 1058511445，或打开 QQ 加群邀请。\n- 更换为黑白渐变立方体图标。\n- 三个版本功能相同，任选一个。安装版（-setup.exe）可选安装位置；解压即用版（.zip）完整解压至独立目录后运行「解个包.exe」；单文件便携版（-x64.exe）直接运行。\n\n适用于 Windows 10 / 11 x64。请先关闭旧版。程序尚未配置代码签名，请从官方渠道下载并核对 SHA-256。\n",
+  "platform": "windows",
+  "installerUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.11/xiaobai-unzip-0.2.11-win-x64-setup.exe",
+  "installerSha256": "e8cdfcfb279248a9d66ec5c5e8c2f2dd306cffeb660079fa0755a6cb72aec116",
+  "installerSize": 123229117,
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.11/xiaobai-unzip-0.2.11-win-x64.zip",
+  "zipSha256": "942e53e38fc1b3a2de8cf1ddfa4ffc7a7f478a19e64e120738feb1a856f15753",
+  "zipSize": 155439832
 }
