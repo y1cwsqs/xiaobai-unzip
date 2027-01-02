@@ -6,12 +6,14 @@
   "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.14/xiaobai-unzip-0.2.14-win-x64.exe",
   "sha256": "fb675ddca195f61ebc5f885efb7bace956b1079334dd3356d98122b0f47f220e",
   "size": 112244906,
-  "notes": "解个包 Windows 0.2.14\n\n- 新增「抖音无水印视频解析」入口。粘贴一条抖音分享文案或视频链接后，点击解析，可预览、复制下载链接或保存。支持打开魔搭网页版。\n- 仅在点击解析后向魔搭社区的第三方工具提交抖音视频链接，不发送整段分享文案。请仅处理有权下载的公开视频，实际结果受第三方服务和平台限制。\n- 更新下载优先使用百度网盘，自动带入提取码，保留 GitHub 备用下载。旧版本如看不到百度入口，可从官方下载页（https://y1cwsqs.github.io/xiaobai-unzip/）获取新版。\n- 可切换「通用解析」，继续使用原公开链接解析功能。\n\nWindows 10 / 11 x64。安装版（-setup.exe）、解压即用版（.zip）和单文件便携版（-x64.exe）任选一种。安装版支持右键菜单。升级前请先关闭旧版。未提供 Windows 代码签名，请核对 SHA-256。\n",
+  "notes": "解个包 Windows 0.2.14\n\n百度网盘下载（提取码：5stp）\nhttps://pan.baidu.com/s/1Mo51aqFgh_lZebOSn-lyPA?pwd=5stp\nWindows 日常使用请选择「解个包-0.2.14-win-x64-setup.exe」，也可选 ZIP 或单文件版。\n旧版没有百度按钮时，可在 GitHub 发布页顶部选择「百度网盘下载」。\n\n- 新增「抖音无水印视频解析」入口。粘贴一条抖音分享文案或视频链接后，点击解析，可预览、复制下载链接或保存。支持打开魔搭网页版。\n- 仅在点击解析后向魔搭社区的第三方工具提交抖音视频链接，不发送整段分享文案。请仅处理有权下载的公开视频，实际结果受第三方服务和平台限制。\n- 可切换「通用解析」，继续使用原公开链接解析功能。\n- 新版优先使用百度网盘，自动带入提取码，保留 GitHub 备用下载。\n\nWindows 10 / 11 x64。安装版（-setup.exe）、解压即用版（.zip）和单文件便携版（-x64.exe）任选一种。安装版支持右键菜单。升级前请先关闭旧版。未提供 Windows 代码签名，请核对 SHA-256。\n",
   "platform": "windows",
   "installerUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.14/xiaobai-unzip-0.2.14-win-x64-setup.exe",
   "installerSha256": "d2b6ebb340c7fcbc35eae4dbdeb1caf6677fa251e0b65968948e1a652ca56624",
   "installerSize": 123247610,
   "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/windows-v0.2.14/xiaobai-unzip-0.2.14-win-x64.zip",
   "zipSha256": "5dab3afb2fb8229f5459c09653fa246d65f7c71dcce17d9859963c2aa38f81d8",
-  "zipSize": 155458138
+  "zipSize": 155458138,
+  "baiduUrl": "https://pan.baidu.com/s/1Mo51aqFgh_lZebOSn-lyPA",
+  "baiduCode": "5stp"
 }

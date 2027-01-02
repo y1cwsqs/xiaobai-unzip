@@ -6,9 +6,11 @@
   "downloadUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.37/xiaobai-unzip-0.1.37-Android.apk",
   "sha256": "ccd0b3e1ddf84ffdb09383271a045fb3d62cae07f4a671fdb1fa082aad6db453",
   "size": 13530603,
-  "notes": "解个包 Android 0.1.37\n\n- 新增「抖音无水印视频解析」入口。粘贴一条抖音分享文案或视频链接后，点击解析，可预览、复制下载链接或保存。支持打开魔搭网页版。\n- 仅在点击解析后向魔搭社区的第三方工具提交抖音视频链接，不发送整段分享文案。请仅处理有权下载的公开视频，实际结果受第三方服务和平台限制。\n- 更新下载优先使用百度网盘，自动带入提取码，保留 GitHub 备用下载。旧版本如看不到百度入口，可从官方下载页（https://y1cwsqs.github.io/xiaobai-unzip/）获取新版。\n- 首页增加独立的抖音入口，保留通用解析、本地截取封面、提取音频和字幕转文稿。\n\n适用于 Android 8.0 及以上，沿用原包名与调试签名。可直接覆盖旧版，请勿先卸载。备用 ZIP 只含同版 APK。\n",
+  "notes": "解个包 Android 0.1.37\n\n百度网盘下载（提取码：5stp）\nhttps://pan.baidu.com/s/1Mo51aqFgh_lZebOSn-lyPA?pwd=5stp\n安卓请选择「解个包-Android-0.1.37.apk」，直接覆盖安装，无需卸载。\n旧版只有「去下载」时，点开后在发布页顶部选择「百度网盘下载」。\n\n- 新增「抖音无水印视频解析」入口。粘贴一条抖音分享文案或视频链接后，点击解析，可预览、复制下载链接或保存。支持打开魔搭网页版。\n- 仅在点击解析后向魔搭社区的第三方工具提交抖音视频链接，不发送整段分享文案。请仅处理有权下载的公开视频，实际结果受第三方服务和平台限制。\n- 首页增加独立的抖音入口，保留通用解析、本地截取封面、提取音频和字幕转文稿。\n- 新版优先使用百度网盘，自动带入提取码，保留 GitHub 备用下载。\n\n适用于 Android 8.0 及以上，沿用原包名与调试签名。可直接覆盖旧版，请勿先卸载。备用 ZIP 只含同版 APK。\n",
   "packageName": "com.qingunzip.app",
   "versionCode": 38,
   "minSdk": 26,
-  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.37/xiaobai-unzip-0.1.37-Android.apk.zip"
+  "zipUrl": "https://github.com/y1cwsqs/xiaobai-unzip/releases/download/v0.1.37/xiaobai-unzip-0.1.37-Android.apk.zip",
+  "baiduUrl": "https://pan.baidu.com/s/1Mo51aqFgh_lZebOSn-lyPA",
+  "baiduCode": "5stp"
 }
